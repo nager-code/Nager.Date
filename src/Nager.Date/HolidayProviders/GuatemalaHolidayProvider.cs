@@ -8,7 +8,7 @@ namespace Nager.Date.HolidayProviders
     /// <summary>
     /// Guatemala HolidayProvider
     /// </summary>
-    internal sealed class GuatemalaHolidayProvider : AbstractHolidayProvider
+    internal sealed class GuatemalaHolidayProvider : AbstractHolidayProvider, IObservedRuleSetHolidayProvider
     {
         private readonly ICatholicProvider _catholicProvider;
 
@@ -25,6 +25,20 @@ namespace Nager.Date.HolidayProviders
         /// <inheritdoc/>
         protected override IEnumerable<HolidaySpecification> GetHolidaySpecifications(int year)
         {
+            //Decree 19-2018 (reform of the Domestic Tourism Law, Decree 42-2010), in force since 18 October 2018:
+            //the rest day of 1 May, 30 June and 20 October is taken on the previous Monday if the holiday falls on
+            //Tuesday or Wednesday, and on the following Monday if it falls on Thursday, Friday, Saturday or Sunday.
+            //The Constitutional Court (case 5536-2018, ruling of 16 April 2020) removed 1 May and 20 October from this rule.
+            var mondayObservedRuleSet = new ObservedRuleSet
+            {
+                Tuesday = date => date.AddDays(-1),
+                Wednesday = date => date.AddDays(-2),
+                Thursday = date => date.AddDays(4),
+                Friday = date => date.AddDays(3),
+                Saturday = date => date.AddDays(2),
+                Sunday = date => date.AddDays(1),
+            };
+
             var holidaySpecifications = new List<HolidaySpecification>
             {
                 new HolidaySpecification
@@ -42,6 +56,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "International Workers' Day",
                     LocalName = "International Workers' Day",
                     HolidayTypes = HolidayTypes.Public,
+                    ObservedRuleSet = year == 2019 ? mondayObservedRuleSet : null,
                 },
                 new HolidaySpecification
                 {
@@ -50,6 +65,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Army Day",
                     LocalName = "Army Day",
                     HolidayTypes = HolidayTypes.Public,
+                    ObservedRuleSet = year >= 2019 ? mondayObservedRuleSet : null,
                 },
                 new HolidaySpecification
                 {
@@ -66,6 +82,7 @@ namespace Nager.Date.HolidayProviders
                     EnglishName = "Revolution Day",
                     LocalName = "Revolution Day",
                     HolidayTypes = HolidayTypes.Public,
+                    ObservedRuleSet = year is 2018 or 2019 ? mondayObservedRuleSet : null,
                 },
                 new HolidaySpecification
                 {
@@ -114,6 +131,10 @@ namespace Nager.Date.HolidayProviders
             return
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Guatemala",
+                "https://agn.gt/mintrab-asueto-del-30-de-junio-debera-trasladarse-para-el-lunes-28/", //2021, Decree 19-2018 rule
+                "https://agn.gt/asueto-del-dia-del-ejercito-se-gozara-el-lunes-3-de-julio/", //2023
+                "https://agn.gt/asuetos-y-feriados-en-guatemala-para-el-2024/", //2024
+                "https://agn.gt/asuetos-y-feriados-en-guatemala-para-el-2025/", //2025
             ];
         }
     }
