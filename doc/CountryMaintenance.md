@@ -27,7 +27,7 @@ Countries where data is already missing:
   `DateSystem.cs` / `Data/DataXX.cs` files before dedicated provider classes existed.
 - **Last substantive change**: latest commit touching the provider file, ignoring bulk refactorings that changed more
   than 15 providers at once. Linked numbers are the related pull requests in the upstream repository `nager/Nager.Date`.
-- **(audit)** Verified against official sources on 2026-11-30, see the audit reports in the pull request.
+- **(audit)** Verified against official sources on 2026-11-30, see the per-country pull requests nager-code/Nager.Date#2 to #11.
 - **¹** No country-specific change since the Version 2 restructuring (March 2024), only bulk refactorings.
 - **Maintenance**: derived from the source code (year-specific `switch`/`case` tables), not yet validated against
   official sources.

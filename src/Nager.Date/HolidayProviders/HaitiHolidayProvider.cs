@@ -165,9 +165,6 @@ namespace Nager.Date.HolidayProviders
             return
             [
                 "https://en.wikipedia.org/wiki/Public_holidays_in_Haiti",
-                "https://www.wipo.int/wipolex/en/legislation/details/7837", //Constitution 1987, Art. 275-1 national holidays
-                "https://communication.gouv.ht/2022/04/communique-de-pesse-relatif-aux-jours-feries-de-la-periode-pascale/", //2022
-                "https://communication.gouv.ht/in/note-de-presse-38/", //2023
             ];
         }
     }
