@@ -9,10 +9,10 @@ in substance, and whether its data has to be maintained manually year by year.
 
 | Maintenance | Countries | Meaning |
 |---|---|---|
-| **Yes** | 7 | Provider contains year-specific date tables that must be extended every year |
+| **Yes** | 9 | Provider contains year-specific date tables that must be extended every year |
 | Verify | 5 | Dates are pre-calculated for future years, but the official dates are confirmed yearly |
-| Events | 3 | Elections or special holidays are added individually when they are decreed |
-| No | 195 | Holidays are fully rule-based |
+| Events | 5 | Elections or special holidays are added individually when they are decreed |
+| No | 191 | Holidays are fully rule-based |
 | ⚠ | 36 | Known gap: Islamic and/or lunar calendar holidays are not implemented (see `TODO` in the provider) |
 
 Countries where data is already missing:
@@ -27,6 +27,7 @@ Countries where data is already missing:
   `DateSystem.cs` / `Data/DataXX.cs` files before dedicated provider classes existed.
 - **Last substantive change**: latest commit touching the provider file, ignoring bulk refactorings that changed more
   than 15 providers at once. Linked numbers are the related pull requests in the upstream repository `nager/Nager.Date`.
+- **(audit)** Verified against official sources on 2026-11-30, see the audit reports in the pull request.
 - **¹** No country-specific change since the Version 2 restructuring (March 2024), only bulk refactorings.
 - **Maintenance**: derived from the source code (year-specific `switch`/`case` tables), not yet validated against
   official sources.
@@ -57,7 +58,7 @@ Countries where data is already missing:
 | Belize | BZ | 2018-01-22 | 2026-10-20 ([#1172](https://github.com/nager/Nager.Date/pull/1172)) | No |
 | Benin | BJ | 2019-01-12 | 2026-10-27 ([#1175](https://github.com/nager/Nager.Date/pull/1175)) | No ⚠ |
 | Bermuda | BM | 2026-06-17 | 2026-07-08 | No |
-| Bolivia | BO | 2017-03-19 | before 2024-03 ¹ | No |
+| Bolivia | BO | 2017-03-19 | 2026-11-30 (audit) | Events – one-off holidays by supreme decree |
 | Bosnia And Herzegovina | BA | 2021-08-11 | 2026-06-29 | No |
 | Botswana | BW | 2017-03-19 | before 2024-03 ¹ | No |
 | Bouvet Island | BV | 2024-10-18 | 2026-06-23 | No |
@@ -108,7 +109,7 @@ Countries where data is already missing:
 | French Polynesia | PF | 2026-07-21 | 2026-07-21 ([#1119](https://github.com/nager/Nager.Date/pull/1119)) | No |
 | French Southern And Antarctic Lands | TF | 2024-10-18 | 2026-06-23 | No |
 | Gabon | GA | 2018-06-08 | 2026-10-21 ([#1174](https://github.com/nager/Nager.Date/pull/1174)) | No |
-| Gambia | GM | 2019-01-12 | before 2024-03 ¹ | No ⚠ |
+| Gambia | GM | 2019-01-12 | 2026-11-30 (audit) | No ⚠ |
 | Georgia | GE | 2024-03-17 | 2026-10-27 ([#1179](https://github.com/nager/Nager.Date/pull/1179)) | No |
 | Germany | DE | 2014-08-15 | 2026-09-28 ([#1152](https://github.com/nager/Nager.Date/pull/1152)) | No |
 | Ghana | GH | 2025-11-12 | 2025-11-12 ([#900](https://github.com/nager/Nager.Date/pull/900)) | No |
@@ -117,18 +118,18 @@ Countries where data is already missing:
 | Greenland | GL | 2017-02-28 | 2026-11-25 ([#1216](https://github.com/nager/Nager.Date/pull/1216)) | No |
 | Grenada | GD | 2018-08-06 | 2026-11-02 ([#1198](https://github.com/nager/Nager.Date/pull/1198)) | No |
 | Guadeloupe | GP | 2026-06-16 | 2026-06-16 ([#1010](https://github.com/nager/Nager.Date/pull/1010)) | No |
-| Guatemala | GT | 2017-05-14 | before 2024-03 ¹ | No |
+| Guatemala | GT | 2017-05-14 | 2026-11-30 (audit) | No |
 | Guernsey | GG | 2021-02-08 | 2026-10-14 ([#1167](https://github.com/nager/Nager.Date/pull/1167)) | No |
 | Guinea | GN | 2026-07-06 | 2026-07-06 ([#1069](https://github.com/nager/Nager.Date/pull/1069)) | No ⚠ |
 | Guinea Bissau | GW | 2026-07-08 | 2026-07-08 ([#1072](https://github.com/nager/Nager.Date/pull/1072)) | No ⚠ |
 | Guyana | GY | 2017-11-19 | before 2024-03 ¹ | No |
-| Haiti | HT | 2017-11-06 | before 2024-03 ¹ | No |
+| Haiti | HT | 2017-11-06 | 2026-11-30 (audit) | No |
 | Heard Island And Mc Donald Islands | HM | 2024-10-18 | 2026-06-23 | No |
-| Honduras | HN | 2017-03-26 | before 2024-03 ¹ | No |
+| Honduras | HN | 2017-03-26 | 2026-11-30 (audit) | No |
 | Hong Kong | HK | 2024-03-13 | 2026-11-30 ([#1222](https://github.com/nager/Nager.Date/pull/1222)) | No |
 | Hungary | HU | 2017-01-14 | 2026-11-30 ([#1203](https://github.com/nager/Nager.Date/pull/1203)) | No |
 | Iceland | IS | 2017-03-26 | before 2024-03 ¹ | No |
-| Indonesia | ID | 2019-01-05 | before 2024-03 ¹ | No ⚠ |
+| Indonesia | ID | 2019-01-05 | 2026-11-30 (audit) | No ⚠ |
 | Iraq | IQ | 2026-07-14 | 2026-07-14 ([#1100](https://github.com/nager/Nager.Date/pull/1100)) | No ⚠ |
 | Ireland | IE | 2017-01-04 | before 2024-03 ¹ | No |
 | Isle Of Man | IM | 2017-10-09 | before 2024-03 ¹ | No |
@@ -141,14 +142,14 @@ Countries where data is already missing:
 | Kenya | KE | 2025-10-15 | 2025-10-15 ([#893](https://github.com/nager/Nager.Date/pull/893)) | No |
 | Kiribati | KI | 2026-07-13 | 2026-07-13 | No |
 | Latvia | LV | 2017-01-05 | 2026-07-13 ([#1090](https://github.com/nager/Nager.Date/pull/1090)) | Events – Song and Dance Festival day (until 2028) |
-| Lesotho | LS | 2018-09-08 | before 2024-03 ¹ | No |
+| Lesotho | LS | 2018-09-08 | 2026-11-30 (audit) | Events – one-off holidays appointed by legal notice |
 | Liberia | LR | 2026-07-06 | 2026-07-06 ([#1066](https://github.com/nager/Nager.Date/pull/1066)) | No |
 | Libya | LY | 2026-07-08 | 2026-07-08 ([#1074](https://github.com/nager/Nager.Date/pull/1074)) | No |
 | Liechtenstein | LI | 2014-08-15 | 2024-03-19 | No |
 | Lithuania | LT | 2017-02-05 | before 2024-03 ¹ | No |
 | Luxembourg | LU | 2017-01-08 | 2025-05-28 ([#810](https://github.com/nager/Nager.Date/pull/810)) | No |
 | Macedonia | MK | 2018-06-08 | before 2024-03 ¹ | No |
-| Madagascar | MG | 2017-03-04 | before 2024-03 ¹ | No |
+| Madagascar | MG | 2017-03-04 | 2026-11-30 (audit) | **Yes** – annual government decree lists holidays and one-off days off; Eid dates not set since 2020 |
 | Malawi | MW | 2026-06-29 | 2026-07-08 | No ⚠ |
 | Mali | ML | 2026-07-03 | 2026-07-03 ([#1056](https://github.com/nager/Nager.Date/pull/1056)) | No ⚠ |
 | Malta | MT | 2016-12-31 | 2026-05-25 ([#990](https://github.com/nager/Nager.Date/pull/990)) | No |
@@ -157,7 +158,7 @@ Countries where data is already missing:
 | Mauritania | MR | 2026-07-06 | 2026-07-06 ([#1064](https://github.com/nager/Nager.Date/pull/1064)) | No ⚠ |
 | Mexico | MX | 2018-01-02 | 2024-04-12 ([#633](https://github.com/nager/Nager.Date/pull/633)) | No |
 | Micronesia | FM | 2026-07-28 | 2026-07-28 ([#1125](https://github.com/nager/Nager.Date/pull/1125)) | No |
-| Moldova | MD | 2018-08-06 | before 2024-03 ¹ | No |
+| Moldova | MD | 2018-08-06 | 2026-11-30 (audit) | No |
 | Monaco | MC | 2017-10-09 | 2026-06-29 | No |
 | Mongolia | MN | 2019-01-05 | 2026-10-29 ([#1184](https://github.com/nager/Nager.Date/pull/1184)) | **Yes** – Tsagaan Sar etc. until 2027 (provisional) |
 | Montenegro | ME | 2021-02-21 | before 2024-03 ¹ | No |
@@ -179,7 +180,7 @@ Countries where data is already missing:
 | Palau | PW | 2026-06-23 | 2026-06-23 ([#1041](https://github.com/nager/Nager.Date/pull/1041)) | No |
 | Panama | PA | 2017-09-17 | 2026-10-21 ([#1173](https://github.com/nager/Nager.Date/pull/1173)) | No |
 | Papua New Guinea | PG | 2021-02-03 | 2026-10-30 ([#1189](https://github.com/nager/Nager.Date/pull/1189)) | No |
-| Paraguay | PY | 2017-03-26 | before 2024-03 ¹ | No |
+| Paraguay | PY | 2017-03-26 | 2026-11-30 (audit) | **Yes** – movable holidays shifted by annual decree; additional holidays by decree |
 | Peru | PE | 2017-03-09 | 2026-10-19 ([#1171](https://github.com/nager/Nager.Date/pull/1171)) | No |
 | Philippines | PH | 2025-02-07 | 2026-11-30 ([#1222](https://github.com/nager/Nager.Date/pull/1222)) | **Yes** – Islamic holidays only for 2025 → **2026/2027 missing** |
 | Pitcairn Islands | PN | 2026-06-24 | 2026-06-24 ([#1046](https://github.com/nager/Nager.Date/pull/1046)) | No |

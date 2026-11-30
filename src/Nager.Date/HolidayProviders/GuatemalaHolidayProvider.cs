@@ -8,7 +8,7 @@ namespace Nager.Date.HolidayProviders
     /// <summary>
     /// Guatemala HolidayProvider
     /// </summary>
-    internal sealed class GuatemalaHolidayProvider : AbstractHolidayProvider
+    internal sealed class GuatemalaHolidayProvider : AbstractHolidayProvider, IObservedRuleSetHolidayProvider
     {
         private readonly ICatholicProvider _catholicProvider;
 
