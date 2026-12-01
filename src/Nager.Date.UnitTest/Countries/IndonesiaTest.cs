@@ -122,12 +122,13 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2016, 15)]
         [DataRow(2025, 17)]
         [DataRow(2026, 17)]
         [DataRow(2027, 18)]
         public void TestNumberOfNationalHolidays(int year, int expectedCount)
         {
-            //The SKB 3 Menteri lists 17 national holidays for 2025 and 2026 and 18 for 2027
+            //The SKB 3 Menteri lists 15 national holidays for 2016, 17 for 2025 and 2026 and 18 for 2027
             var holidays = HolidaySystem.GetHolidays(year, CountryCode.ID);
             Assert.AreEqual(expectedCount, holidays.Count());
         }
@@ -181,6 +182,12 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2007, 2007, 3, 19)]
+        [DataRow(2012, 2012, 3, 23)]
+        [DataRow(2014, 2014, 3, 31)]
+        [DataRow(2016, 2016, 3, 9)]
+        [DataRow(2020, 2020, 3, 25)]
+        [DataRow(2024, 2024, 3, 11)]
         [DataRow(2025, 2025, 3, 29)]
         [DataRow(2026, 2026, 3, 19)]
         [DataRow(2027, 2027, 3, 8)]
@@ -236,6 +243,13 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2007, 2007, 6, 1)]
+        [DataRow(2012, 2012, 5, 6)]
+        [DataRow(2014, 2014, 5, 15)]
+        [DataRow(2015, 2015, 6, 2)]
+        [DataRow(2016, 2016, 5, 22)]
+        [DataRow(2023, 2023, 6, 4)]
+        [DataRow(2024, 2024, 5, 23)]
         [DataRow(2025, 2025, 5, 12)]
         [DataRow(2026, 2026, 5, 31)]
         [DataRow(2027, 2027, 5, 20)]
