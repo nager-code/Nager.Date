@@ -8,11 +8,14 @@ namespace Nager.Date.UnitTest.Countries
     {
         [TestMethod]
         [DataRow(1992, 1992, 1, 1)]
+        [DataRow(2020, 2020, 1, 1)]
+        [DataRow(2021, 2021, 1, 1)]
         [DataRow(2022, 2022, 1, 1)] //Saturday, no substitute day before the Labour Code of 2022
         [DataRow(2023, 2023, 1, 1)] //Sunday, the Labour Code of 2022 entered into force on 30.04.2023
         [DataRow(2024, 2024, 1, 1)]
         [DataRow(2025, 2025, 1, 1)]
         [DataRow(2026, 2026, 1, 1)]
+        [DataRow(2027, 2027, 1, 1)]
         [DataRow(2028, 2028, 1, 3)] //Saturday
         public void TestNewYearsDay(int year, int observedYear, int month, int day)
         {
@@ -21,6 +24,9 @@ namespace Nager.Date.UnitTest.Countries
 
         [TestMethod]
         [DataRow(2020, 2020, 3, 8)] //Sunday, no substitute day before the Labour Code of 2022
+        [DataRow(2021, 2021, 3, 8)]
+        [DataRow(2022, 2022, 3, 8)]
+        [DataRow(2023, 2023, 3, 8)]
         [DataRow(2024, 2024, 3, 8)]
         [DataRow(2025, 2025, 3, 10)] //Saturday
         [DataRow(2026, 2026, 3, 9)] //Sunday, PF-257
@@ -31,7 +37,10 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(2020, 2020, 3, 21)] //Saturday, no substitute day before the Labour Code of 2022
         [DataRow(2021, 2021, 3, 21)] //Sunday, no substitute day before the Labour Code of 2022
+        [DataRow(2022, 2022, 3, 21)]
+        [DataRow(2023, 2023, 3, 21)]
         [DataRow(2024, 2024, 3, 21)]
         [DataRow(2025, 2025, 3, 21)]
         [DataRow(2026, 2026, 3, 23)] //Saturday, PF-257
@@ -42,9 +51,12 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
-        [DataRow(1998, 1998, 5, 9)]
+        [DataRow(1998, 1998, 5, 9)] //Saturday, no substitute day before the Labour Code of 2022
+        [DataRow(2020, 2020, 5, 9)] //Saturday, no substitute day before the Labour Code of 2022
         [DataRow(2021, 2021, 5, 9)] //Sunday, no substitute day before the Labour Code of 2022
+        [DataRow(2022, 2022, 5, 9)]
         [DataRow(2023, 2023, 5, 9)]
+        [DataRow(2024, 2024, 5, 9)]
         [DataRow(2025, 2025, 5, 9)]
         [DataRow(2026, 2026, 5, 11)] //Saturday, PF-257
         [DataRow(2027, 2027, 5, 10)] //Sunday
@@ -67,10 +79,14 @@ namespace Nager.Date.UnitTest.Countries
         [TestMethod]
         [DataRow(1992, 1992, 9, 1)]
         [DataRow(2019, 2019, 9, 1)] //Sunday, no substitute day before the Labour Code of 2022
+        [DataRow(2020, 2020, 9, 1)]
+        [DataRow(2021, 2021, 9, 1)]
+        [DataRow(2022, 2022, 9, 1)]
         [DataRow(2023, 2023, 9, 1)]
         [DataRow(2024, 2024, 9, 2)] //Sunday, PF-213
         [DataRow(2025, 2025, 9, 1)]
         [DataRow(2026, 2026, 9, 1)]
+        [DataRow(2027, 2027, 9, 1)]
         public void TestIndependenceDay(int year, int observedYear, int month, int day)
         {
             this.AssertObservedDate(year, "INDEPENDENCEDAY-01", observedYear, month, day);
@@ -86,11 +102,14 @@ namespace Nager.Date.UnitTest.Countries
 
         [TestMethod]
         [DataRow(1997, 1997, 10, 1)]
+        [DataRow(2020, 2020, 10, 1)]
+        [DataRow(2021, 2021, 10, 1)]
         [DataRow(2022, 2022, 10, 1)] //Saturday, no substitute day before the Labour Code of 2022
         [DataRow(2023, 2023, 10, 2)] //Sunday, first substitute day after 30.04.2023
         [DataRow(2024, 2024, 10, 1)]
         [DataRow(2025, 2025, 10, 1)]
         [DataRow(2026, 2026, 10, 1)]
+        [DataRow(2027, 2027, 10, 1)]
         public void TestTeachersDay(int year, int observedYear, int month, int day)
         {
             this.AssertObservedDate(year, "TEACHERSDAY-01", observedYear, month, day);
@@ -107,10 +126,14 @@ namespace Nager.Date.UnitTest.Countries
         [TestMethod]
         [DataRow(1993, 1993, 12, 8)]
         [DataRow(2019, 2019, 12, 8)] //Sunday, no substitute day before the Labour Code of 2022
+        [DataRow(2020, 2020, 12, 8)]
+        [DataRow(2021, 2021, 12, 8)]
+        [DataRow(2022, 2022, 12, 8)]
         [DataRow(2023, 2023, 12, 8)]
         [DataRow(2024, 2024, 12, 9)] //Sunday, PF-213
         [DataRow(2025, 2025, 12, 8)]
         [DataRow(2026, 2026, 12, 8)]
+        [DataRow(2027, 2027, 12, 8)]
         public void TestConstitutionDay(int year, int observedYear, int month, int day)
         {
             this.AssertObservedDate(year, "CONSTITUTIONDAY-01", observedYear, month, day);
