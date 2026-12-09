@@ -70,7 +70,7 @@ namespace Nager.Date.HolidayProviders
                     Date = midsummerEve,
                     EnglishName = "Midsummer Eve",
                     LocalName = "Midsommarafton",
-                    HolidayTypes = HolidayTypes.Public,
+                    HolidayTypes = HolidayTypes.Bank | HolidayTypes.Optional,
                 },
                 new HolidaySpecification
                 {
@@ -94,7 +94,7 @@ namespace Nager.Date.HolidayProviders
                     Date = new DateTime(year, 12, 24),
                     EnglishName = "Christmas Eve",
                     LocalName = "Julafton",
-                    HolidayTypes = HolidayTypes.Public,
+                    HolidayTypes = HolidayTypes.Bank | HolidayTypes.Optional,
                 },
                 new HolidaySpecification
                 {
@@ -118,7 +118,7 @@ namespace Nager.Date.HolidayProviders
                     Date = new DateTime(year, 12, 31),
                     EnglishName = "New Year's Eve",
                     LocalName = "Nyårsafton",
-                    HolidayTypes = HolidayTypes.Public,
+                    HolidayTypes = HolidayTypes.Bank | HolidayTypes.Optional,
                 },
                 this._catholicProvider.GoodFriday("Långfredagen", year),
                 this._catholicProvider.EasterSunday("Påskdagen", year),
@@ -166,7 +166,9 @@ namespace Nager.Date.HolidayProviders
                 "https://rkrattsbaser.gov.se/sfsr?bet=1989:253", //Amendment register, Lag (2004:1320) in force 2005-04-01
                 "https://data.riksdagen.se/dokument/GC03114", //Prop. 1988/89:114, 1990
                 "https://data.riksdagen.se/dokument/GS0323", //Prop. 2004/05:23, 2005
-                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/" //Semesterlag (1977:480) 3 a §
+                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/", //Semesterlag (1977:480) 3 a §, Midsummer Eve, Christmas Eve and New Year's Eve are equated with Sunday
+                "https://www.riksbank.se/globalassets/media/rix/villkor-for-rix-och-penningpolitiska-instrument.pdf", // RIX bank days (Bankdagar)
+                "https://www.financesweden.se/for-bankkunder/oevriga-fragor/bankfria-helgdagar-2026-och-2027/" // Bank holidays 2026 and 2027
             ];
         }
     }
