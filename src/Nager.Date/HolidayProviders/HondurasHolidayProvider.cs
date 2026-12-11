@@ -62,6 +62,9 @@ namespace Nager.Date.HolidayProviders
                     LocalName = "Independence Day",
                     HolidayTypes = HolidayTypes.Public,
                 },
+                this.FranciscoMorazansDay(year),
+                this.ColumbusDay(year),
+                this.ArmyDay(year),
                 new HolidaySpecification
                 {
                     Id = "CHRISTMASDAY-01",
@@ -75,81 +78,103 @@ namespace Nager.Date.HolidayProviders
                 this._catholicProvider.EasterSaturday("Holy Saturday", year)
             };
 
-            holidaySpecifications.AddRange(this.OctoberHolidays(year));
-
             return holidaySpecifications;
         }
 
-        private IEnumerable<HolidaySpecification> OctoberHolidays(int year)
+        private HolidaySpecification FranciscoMorazansDay(int year)
         {
-            //Labour Code Art. 339: 3 October (Francisco Morazán), 12 October (Columbus Day), 21 October (Army Day)
-            DateTime franciscoMorazansDay;
-            DateTime columbusDay;
-            DateTime armyDay;
-            var morazanicWeek = true;
+            //Labour Code Art. 339: 3 October
+            var date = new DateTime(year, 10, 3);
+            var isMorazanicWeek = year >= 2014;
 
             if (year == 2014)
             {
-                //Decree 75-2014 (La Gaceta 33,543, 29 September 2014) moved the three holidays to
-                //Wednesday, Thursday and Friday of the last week of October
-                franciscoMorazansDay = new DateTime(2014, 10, 29);
-                columbusDay = new DateTime(2014, 10, 30);
-                armyDay = new DateTime(2014, 10, 31);
+                //Decree 75-2014 (La Gaceta 33,543): Wednesday of the last week of October
+                date = new DateTime(2014, 10, 29);
             }
             else if (year == 2020)
             {
-                //Only for 2020: Decree 126-2020, Decree 145-2020 and Executive Decrees PCM-135-2020 / PCM-148-2020
-                //moved the three holidays to 24, 30 and 31 December 2020
-                franciscoMorazansDay = new DateTime(2020, 12, 24);
-                columbusDay = new DateTime(2020, 12, 30);
-                armyDay = new DateTime(2020, 12, 31);
+                //Only for 2020: Decree 126-2020 and Decree 145-2020, date set by Executive Decree PCM-135-2020 as amended by PCM-148-2020 (La Gaceta 35,472)
+                date = new DateTime(2020, 12, 24);
             }
             else if (year >= 2015)
             {
-                //Decree 78-2015 (La Gaceta 33,834, 14 September 2015) "Semana Morazánica",
-                //the three holidays are grouped from the first Wednesday of October (Wednesday, Thursday, Friday)
-                var firstWednesday = DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First);
-                franciscoMorazansDay = firstWednesday;
-                columbusDay = firstWednesday.AddDays(1);
-                armyDay = firstWednesday.AddDays(2);
+                //Decree 78-2015 (La Gaceta 33,834) "Semana Morazánica": first Wednesday of October
+                date = DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First);
             }
-            else
+
+            return new HolidaySpecification
             {
-                franciscoMorazansDay = new DateTime(year, 10, 3);
-                columbusDay = new DateTime(year, 10, 12);
-                armyDay = new DateTime(year, 10, 21);
-                morazanicWeek = false;
+                Id = "FRANCISCOMORAZANSDAY-01",
+                Date = date,
+                EnglishName = isMorazanicWeek ? "Morazanic Week: Francisco Morazán's Day/Soldier's Day" : "Francisco Morazán's Day/Soldier's Day",
+                LocalName = isMorazanicWeek ? "Semana Morazánica" : "Francisco Morazán's Day/Soldier's Day",
+                HolidayTypes = HolidayTypes.Public,
+            };
+        }
+
+        private HolidaySpecification ColumbusDay(int year)
+        {
+            //Labour Code Art. 339: 12 October
+            var date = new DateTime(year, 10, 12);
+            var isMorazanicWeek = year >= 2014;
+
+            if (year == 2014)
+            {
+                //Decree 75-2014 (La Gaceta 33,543): Thursday of the last week of October
+                date = new DateTime(2014, 10, 30);
+            }
+            else if (year == 2020)
+            {
+                //Only for 2020: Decree 126-2020 and Decree 145-2020, date set by Executive Decree PCM-135-2020 as amended by PCM-148-2020 (La Gaceta 35,472)
+                date = new DateTime(2020, 12, 30);
+            }
+            else if (year >= 2015)
+            {
+                //Decree 78-2015 (La Gaceta 33,834) "Semana Morazánica": Thursday after the first Wednesday of October
+                date = DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First).AddDays(1);
             }
 
-            var prefixEnglish = morazanicWeek ? "Morazanic Week: " : string.Empty;
+            return new HolidaySpecification
+            {
+                Id = "COLUMBUSDAY-01",
+                Date = date,
+                EnglishName = isMorazanicWeek ? "Morazanic Week: Columbus Day" : "Columbus Day",
+                LocalName = isMorazanicWeek ? "Semana Morazánica" : "Columbus Day",
+                HolidayTypes = HolidayTypes.Public,
+            };
+        }
 
-            return
-            [
-                new HolidaySpecification
-                {
-                    Id = "FRANCISCOMORAZANSDAY-01",
-                    Date = franciscoMorazansDay,
-                    EnglishName = $"{prefixEnglish}Francisco Morazán's Day/Soldier's Day",
-                    LocalName = morazanicWeek ? "Semana Morazánica" : "Francisco Morazán's Day/Soldier's Day",
-                    HolidayTypes = HolidayTypes.Public,
-                },
-                new HolidaySpecification
-                {
-                    Id = "COLUMBUSDAY-01",
-                    Date = columbusDay,
-                    EnglishName = $"{prefixEnglish}Columbus Day",
-                    LocalName = morazanicWeek ? "Semana Morazánica" : "Columbus Day",
-                    HolidayTypes = HolidayTypes.Public,
-                },
-                new HolidaySpecification
-                {
-                    Id = "ARMYDAY-01",
-                    Date = armyDay,
-                    EnglishName = $"{prefixEnglish}Army Day",
-                    LocalName = morazanicWeek ? "Semana Morazánica" : "Army Day",
-                    HolidayTypes = HolidayTypes.Public,
-                }
-            ];
+        private HolidaySpecification ArmyDay(int year)
+        {
+            //Labour Code Art. 339: 21 October
+            var date = new DateTime(year, 10, 21);
+            var isMorazanicWeek = year >= 2014;
+
+            if (year == 2014)
+            {
+                //Decree 75-2014 (La Gaceta 33,543): Friday of the last week of October
+                date = new DateTime(2014, 10, 31);
+            }
+            else if (year == 2020)
+            {
+                //Only for 2020: Decree 126-2020 and Decree 145-2020, date set by Executive Decree PCM-135-2020 as amended by PCM-148-2020 (La Gaceta 35,472)
+                date = new DateTime(2020, 12, 31);
+            }
+            else if (year >= 2015)
+            {
+                //Decree 78-2015 (La Gaceta 33,834) "Semana Morazánica": Friday after the first Wednesday of October
+                date = DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First).AddDays(2);
+            }
+
+            return new HolidaySpecification
+            {
+                Id = "ARMYDAY-01",
+                Date = date,
+                EnglishName = isMorazanicWeek ? "Morazanic Week: Army Day" : "Army Day",
+                LocalName = isMorazanicWeek ? "Semana Morazánica" : "Army Day",
+                HolidayTypes = HolidayTypes.Public,
+            };
         }
 
         /// <inheritdoc/>
