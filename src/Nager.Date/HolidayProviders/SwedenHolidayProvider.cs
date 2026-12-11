@@ -27,8 +27,13 @@ namespace Nager.Date.HolidayProviders
         /// <inheritdoc/>
         protected override IEnumerable<HolidaySpecification> GetHolidaySpecifications(int year)
         {
+            //Lag (1989:253) om allmänna helgdagar, in force since 1990-01-01 without material changes to the previous rules
+            //(Prop. 1988/89:114). Midsummer Day and All Saints' Day are on Saturdays since 1953 (Lag 1952:48).
+
+            //Midsummer Day is the Saturday between 20 and 26 June
             var midsummerDay = DateHelper.FindDay(year, Month.June, 20, DayOfWeek.Saturday);
             var midsummerEve = midsummerDay.AddDays(-1);
+            //All Saints' Day is the Saturday between 31 October and 6 November
             var allSaintsDay = DateHelper.FindDay(year, Month.October, 31, DayOfWeek.Saturday);
 
             var holidaySpecifications = new List<HolidaySpecification>
@@ -57,6 +62,8 @@ namespace Nager.Date.HolidayProviders
                     LocalName = "Första maj",
                     HolidayTypes = HolidayTypes.Public,
                 },
+                //Midsummer Eve, Christmas Eve and New Year's Eve are not allmänna helgdagar according to Lag (1989:253),
+                //but they are treated like a Sunday by labour law, e.g. Semesterlag (1977:480) 3 a §
                 new HolidaySpecification
                 {
                     Id = "MIDSUMMEREVE-01",
@@ -120,6 +127,7 @@ namespace Nager.Date.HolidayProviders
                 this._catholicProvider.Pentecost("Pingstdagen", year)
             };
 
+            //Whit Monday ceased to be a public holiday from 2005, Lag (2004:1320), in force 2005-04-01 (Prop. 2004/05:23)
             if (year < 2005)
             {
                 holidaySpecifications.AddIfNotNull(this._catholicProvider.WhitMonday("Annandag Pingst", year));
@@ -132,6 +140,7 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification? NationalDayOfSweden(int year)
         {
+            //National Day is a public holiday from 2005, Lag (2004:1320), in force 2005-04-01 (Prop. 2004/05:23)
             if (year >= 2005)
             {
                 return new HolidaySpecification
@@ -152,7 +161,12 @@ namespace Nager.Date.HolidayProviders
         {
             return
             [
-                "https://en.wikipedia.org/wiki/Public_holidays_in_Sweden"
+                "https://en.wikipedia.org/wiki/Public_holidays_in_Sweden",
+                "https://rkrattsbaser.gov.se/sfst?bet=1989:253", //Lag (1989:253) om allmänna helgdagar
+                "https://rkrattsbaser.gov.se/sfsr?bet=1989:253", //Amendment register, Lag (2004:1320) in force 2005-04-01
+                "https://data.riksdagen.se/dokument/GC03114", //Prop. 1988/89:114, 1990
+                "https://data.riksdagen.se/dokument/GS0323", //Prop. 2004/05:23, 2005
+                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/" //Semesterlag (1977:480) 3 a §
             ];
         }
     }
