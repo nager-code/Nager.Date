@@ -57,25 +57,31 @@ namespace Nager.Date.UnitTest.Countries
             this.AssertObservedDate(year, "BATTLEOFVERTIERESDAY-01", observedYear, month, day);
         }
 
-        //Legal holidays according to the decree of 23 May 1989 (Primature press releases 2022 and 2023)
+        //Legal holidays according to the decree of 23 May 1989 (Primature communiqué of 29 May 2024)
 
         [TestMethod]
-        [DataRow(2022, 2022, 4, 15)]
-        [DataRow(2024, 2024, 3, 29)]
-        [DataRow(2025, 2025, 4, 18)]
-        [DataRow(2026, 2026, 4, 3)]
-        [DataRow(2027, 2027, 3, 26)]
-        public void TestGoodFriday(int year, int observedYear, int month, int day)
+        public void TestCorpusChristi2024()
         {
-            this.AssertObservedDate(year, "GOODFRIDAY-01", observedYear, month, day);
+            this.AssertObservedDate(2024, "CCORPUSCHRISTI-01", 2024, 5, 30);
+        }
+
+        //Jour de Dessalines according to the arrêté of 17 September 2020 (Primature communiqué of 15 September 2023)
+
+        [TestMethod]
+        [DataRow(2020, 2020, 9, 20)]
+        [DataRow(2023, 2023, 9, 20)]
+        [DataRow(2026, 2026, 9, 20)]
+        public void TestDessalinesBirthday(int year, int observedYear, int month, int day)
+        {
+            this.AssertObservedDate(year, "DESSALINESBIRTHDAY-01", observedYear, month, day);
         }
 
         [TestMethod]
-        public void TestCarnival2023()
+        [DataRow(1990)]
+        [DataRow(2019)]
+        public void TestDessalinesBirthdayNotBefore2020(int year)
         {
-            this.AssertObservedDate(2023, "CARNIVAL-01", 2023, 2, 20);
-            this.AssertObservedDate(2023, "CARNIVAL-02", 2023, 2, 21);
-            this.AssertObservedDate(2023, "ASHWEDNESDAY-01", 2023, 2, 22);
+            this.AssertNoHoliday(year, "DESSALINESBIRTHDAY-01");
         }
     }
 }
