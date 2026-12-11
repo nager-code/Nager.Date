@@ -83,25 +83,15 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification FranciscoMorazansDay(int year)
         {
-            //Labour Code Art. 339: 3 October
-            var date = new DateTime(year, 10, 3);
-            var isMorazanicWeek = year >= 2014;
+            var date = year switch
+            {
+                < 2014 => new DateTime(year, 10, 3), //Labour Code Art. 339
+                2014 => new DateTime(2014, 10, 29), //Decree 75-2014, Wednesday of the last week of October
+                2020 => new DateTime(2020, 12, 24), //Only for 2020: Decree 126-2020 and 145-2020, PCM-135-2020 as amended by PCM-148-2020
+                >= 2015 => DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First), //Decree 78-2015 "Semana Morazánica", first Wednesday of October
+            };
 
-            if (year == 2014)
-            {
-                //Decree 75-2014 (La Gaceta 33,543): Wednesday of the last week of October
-                date = new DateTime(2014, 10, 29);
-            }
-            else if (year == 2020)
-            {
-                //Only for 2020: Decree 126-2020 and Decree 145-2020, date set by Executive Decree PCM-135-2020 as amended by PCM-148-2020 (La Gaceta 35,472)
-                date = new DateTime(2020, 12, 24);
-            }
-            else if (year >= 2015)
-            {
-                //Decree 78-2015 (La Gaceta 33,834) "Semana Morazánica": first Wednesday of October
-                date = DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First);
-            }
+            var isMorazanicWeek = year >= 2014;
 
             return new HolidaySpecification
             {
@@ -115,25 +105,15 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification ColumbusDay(int year)
         {
-            //Labour Code Art. 339: 12 October
-            var date = new DateTime(year, 10, 12);
-            var isMorazanicWeek = year >= 2014;
+            var date = year switch
+            {
+                < 2014 => new DateTime(year, 10, 12), //Labour Code Art. 339
+                2014 => new DateTime(2014, 10, 30), //Decree 75-2014, Thursday of the last week of October
+                2020 => new DateTime(2020, 12, 30), //Only for 2020: Decree 126-2020 and 145-2020, PCM-135-2020 as amended by PCM-148-2020
+                >= 2015 => DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First).AddDays(1), //Decree 78-2015 "Semana Morazánica", Thursday after the first Wednesday of October
+            };
 
-            if (year == 2014)
-            {
-                //Decree 75-2014 (La Gaceta 33,543): Thursday of the last week of October
-                date = new DateTime(2014, 10, 30);
-            }
-            else if (year == 2020)
-            {
-                //Only for 2020: Decree 126-2020 and Decree 145-2020, date set by Executive Decree PCM-135-2020 as amended by PCM-148-2020 (La Gaceta 35,472)
-                date = new DateTime(2020, 12, 30);
-            }
-            else if (year >= 2015)
-            {
-                //Decree 78-2015 (La Gaceta 33,834) "Semana Morazánica": Thursday after the first Wednesday of October
-                date = DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First).AddDays(1);
-            }
+            var isMorazanicWeek = year >= 2014;
 
             return new HolidaySpecification
             {
@@ -147,25 +127,15 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification ArmyDay(int year)
         {
-            //Labour Code Art. 339: 21 October
-            var date = new DateTime(year, 10, 21);
-            var isMorazanicWeek = year >= 2014;
+            var date = year switch
+            {
+                < 2014 => new DateTime(year, 10, 21), //Labour Code Art. 339
+                2014 => new DateTime(2014, 10, 31), //Decree 75-2014, Friday of the last week of October
+                2020 => new DateTime(2020, 12, 31), //Only for 2020: Decree 126-2020 and 145-2020, PCM-135-2020 as amended by PCM-148-2020
+                >= 2015 => DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First).AddDays(2), //Decree 78-2015 "Semana Morazánica", Friday after the first Wednesday of October
+            };
 
-            if (year == 2014)
-            {
-                //Decree 75-2014 (La Gaceta 33,543): Friday of the last week of October
-                date = new DateTime(2014, 10, 31);
-            }
-            else if (year == 2020)
-            {
-                //Only for 2020: Decree 126-2020 and Decree 145-2020, date set by Executive Decree PCM-135-2020 as amended by PCM-148-2020 (La Gaceta 35,472)
-                date = new DateTime(2020, 12, 31);
-            }
-            else if (year >= 2015)
-            {
-                //Decree 78-2015 (La Gaceta 33,834) "Semana Morazánica": Friday after the first Wednesday of October
-                date = DateHelper.FindDay(year, Month.October, DayOfWeek.Wednesday, Occurrence.First).AddDays(2);
-            }
+            var isMorazanicWeek = year >= 2014;
 
             return new HolidaySpecification
             {
