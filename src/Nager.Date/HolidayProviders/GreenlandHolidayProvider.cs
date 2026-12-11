@@ -56,6 +56,14 @@ namespace Nager.Date.HolidayProviders
                 },
                 new HolidaySpecification
                 {
+                    Id = "CONSTITUTIONDAY-01",
+                    Date = new DateTime(year, 6, 5),
+                    EnglishName = "Constitution Day",
+                    LocalName = "Grundlovsdag",
+                    HolidayTypes = HolidayTypes.Bank
+                },
+                new HolidaySpecification
+                {
                     Id = "ULLORTUNEQ-01",
                     Date = new DateTime(year, 6, 21),
                     EnglishName = "Ullortuneq",
@@ -157,6 +165,9 @@ namespace Nager.Date.HolidayProviders
                 "https://ina.gl/media/uj4ht2t2/202_2020_officiel_maerkedag_ppol_svar.pdf", // National Day as full day off (Cirkulære nr. 3/92), 2020
                 "https://www.retsinformation.dk/eli/lta/2023/214", // Abolition of Store Bededag does not apply to Greenland (§ 8), 2023
                 "https://www.banken.gl/da/kontakt/", // Bank closing days
+                "https://www.banken.gl/media/ztudqmm1/almindelige-forretningsbetingelser-privat.pdf", // GrønlandsBANKEN terms, Grundlovsdag is not a banking day
+                "https://www.bankivik.gl/-/media/banknordik/files/priser-og-vilkaar/gl/saerlige-betingelser-for-privatkunder/vilkarbetalingskonti_regler_privatkunder_gl.pdf", // Bankivik terms, Grundlovsdag is not a banking day
+                "https://www.nationalbanken.dk/da/vores-arbejde/stabile-priser-pengepolitik-og-dansk-oekonomi/banklukkedage", // Danmarks Nationalbank closing days
                 "https://www.kti.gl/media/ac39c129-e595-4700-95a3-28cfec736d87/wPAaJQ/Overenskomst/OVERENSKOMST%20L%C3%86RLINGE%202023%20Prod_Bygn_2023_2026_DK-1.pdf" // Private sector collective agreement, 1 May paid as a holiday, 2023-2026
             ];
         }
