@@ -112,16 +112,10 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1980, 1980, 6, 20)]
         [DataRow(2025, 2025, 6, 20)]
         [DataRow(2026, 2026, 6, 19)]
         [DataRow(2027, 2027, 6, 25)]
-        [DataRow(2028, 2028, 6, 23)]
-        [DataRow(2029, 2029, 6, 22)]
-        [DataRow(2030, 2030, 6, 21)]
-        [DataRow(2031, 2031, 6, 20)]
-        [DataRow(2032, 2032, 6, 25)]
-        [DataRow(2033, 2033, 6, 24)]
-        [DataRow(2034, 2034, 6, 23)]
         public void TestMidsummerEve(int year, int observedYear, int month, int day)
         {
             //Friday before Midsummer Day (Saturday between 20 and 26 June) [A], bank holiday [C][D], not a public holiday [A]
@@ -129,16 +123,8 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
-        [DataRow(2025, 2025, 12, 24)]
+        [DataRow(1980, 1980, 12, 24)]
         [DataRow(2026, 2026, 12, 24)]
-        [DataRow(2027, 2027, 12, 24)]
-        [DataRow(2028, 2028, 12, 24)]
-        [DataRow(2029, 2029, 12, 24)]
-        [DataRow(2030, 2030, 12, 24)]
-        [DataRow(2031, 2031, 12, 24)]
-        [DataRow(2032, 2032, 12, 24)]
-        [DataRow(2033, 2033, 12, 24)]
-        [DataRow(2034, 2034, 12, 24)]
         public void TestChristmasEve(int year, int observedYear, int month, int day)
         {
             //Bank holiday [C][D], not a public holiday [A]
@@ -146,16 +132,8 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
-        [DataRow(2025, 2025, 12, 31)]
+        [DataRow(1980, 1980, 12, 31)]
         [DataRow(2026, 2026, 12, 31)]
-        [DataRow(2027, 2027, 12, 31)]
-        [DataRow(2028, 2028, 12, 31)]
-        [DataRow(2029, 2029, 12, 31)]
-        [DataRow(2030, 2030, 12, 31)]
-        [DataRow(2031, 2031, 12, 31)]
-        [DataRow(2032, 2032, 12, 31)]
-        [DataRow(2033, 2033, 12, 31)]
-        [DataRow(2034, 2034, 12, 31)]
         public void TestNewYearsEve(int year, int observedYear, int month, int day)
         {
             //Bank holiday [C][D], not a public holiday [A]
@@ -169,7 +147,8 @@ namespace Nager.Date.UnitTest.Countries
         public void TestEvesAreBankHolidaysNotPublicHolidays(string holidayId)
         {
             //Not an allmän helgdag [A][E], not a bank day [C][D], equated with Sunday for vacation days [B]
-            for (var year = 2025; year <= 2034; year++)
+            //The eves have never been allmänna helgdagar (Prop. 1988/89:114), so this applies to all years
+            for (var year = 1980; year <= 2034; year++)
             {
                 var holiday = HolidaySystem.GetHolidays(year, CountryCode.SE).Single(o => o.Id.EndsWith(holidayId));
                 Assert.AreEqual(HolidayTypes.Bank | HolidayTypes.Optional, holiday.HolidayTypes, $"{holidayId} {year}");
@@ -177,6 +156,11 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1980, 6, 20, false)]
+        [DataRow(1980, 12, 24, false)]
+        [DataRow(1980, 12, 31, false)]
+        [DataRow(2004, 6, 25, false)]
+        [DataRow(2004, 6, 26, true)]
         [DataRow(2027, 6, 25, false)]
         [DataRow(2027, 6, 26, true)]
         [DataRow(2027, 12, 24, false)]
@@ -205,6 +189,9 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1980)]
+        [DataRow(2004)]
+        [DataRow(2005)]
         [DataRow(2025)]
         [DataRow(2026)]
         [DataRow(2027)]
@@ -216,6 +203,7 @@ namespace Nager.Date.UnitTest.Countries
         {
             //13 allmänna helgdagar besides Sundays [A]: New Year's Day, Epiphany, Good Friday, Easter Sunday, Easter Monday,
             //1 May, Ascension Day, Whit Sunday, National Day, Midsummer Day, All Saints' Day, Christmas Day, St. Stephen's Day
+            //Until 2004 Whit Monday instead of National Day, Lag (2004:1320)
             var publicHolidays = HolidaySystem.GetHolidays(year, CountryCode.SE)
                 .Where(o => o.HolidayTypes.HasFlag(HolidayTypes.Public))
                 .ToArray();

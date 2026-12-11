@@ -168,8 +168,9 @@ namespace Nager.Date.HolidayProviders
                 "https://data.riksdagen.se/dokument/GC03114", //Prop. 1988/89:114, 1990
                 "https://data.riksdagen.se/dokument/GS0323", //Prop. 2004/05:23, 2005
                 "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/semesterlag-1977480_sfs-1977-480/", //Semesterlag (1977:480) 3 a §, Midsummer Eve, Christmas Eve and New Year's Eve are equated with Sunday
-                "https://www.riksbank.se/globalassets/media/rix/villkor-for-rix-och-penningpolitiska-instrument.pdf", // RIX bank days (Bankdagar)
-                "https://www.financesweden.se/for-bankkunder/oevriga-fragor/bankfria-helgdagar-2026-och-2027/" // Bank holidays 2026 and 2027
+                "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-1930173-om-berakning-av-lagstadgad-tid_sfs-1930-173/", //Lag (1930:173) § 2, eves listed separately from allmän helgdag
+                "https://www.riksbank.se/globalassets/media/rix/villkor-for-rix-och-penningpolitiska-instrument.pdf", //RIX terms November 2026 (in force 2026-11-16), definition of Bankdagar
+                "https://www.financesweden.se/for-bankkunder/oevriga-fragor/bankfria-helgdagar-2026-och-2027/" //Svenska Bankföreningen, bank holidays 2026 and 2027
             ];
         }
     }
