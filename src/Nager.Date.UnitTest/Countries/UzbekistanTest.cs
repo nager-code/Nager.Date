@@ -37,7 +37,7 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
-        [DataRow(1991, 1991, 3, 21)] //First year as a day off, PF-143
+        [DataRow(1991, 1991, 3, 21)] //First year as a day off, PF-2 of 03.05.1990
         [DataRow(2020, 2020, 3, 21)] //Saturday, no substitute day before the Labour Code of 2022
         [DataRow(2021, 2021, 3, 21)] //Sunday, no substitute day before the Labour Code of 2022
         [DataRow(2022, 2022, 3, 21)]
@@ -157,6 +157,9 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1992, 1992, 4, 4)] //Saturday, no substitute day before the Labour Code of 2022
+        [DataRow(2002, 2002, 12, 6)]
+        [DataRow(2004, 2004, 11, 14)] //Sunday, no substitute day before the Labour Code of 2022
         [DataRow(2006, 2006, 10, 23)]
         [DataRow(2007, 2007, 10, 13)] //Saturday, no substitute day before the Labour Code of 2022
         [DataRow(2008, 2008, 10, 1)] //The same day as Teachers' Day
@@ -184,6 +187,12 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1991, 1991, 6, 22)] //Saturday, no substitute day before the Labour Code of 2022
+        [DataRow(2001, 2001, 3, 6)]
+        [DataRow(2002, 2002, 2, 22)]
+        [DataRow(2003, 2003, 2, 11)]
+        [DataRow(2004, 2004, 2, 1)] //Sunday, no substitute day before the Labour Code of 2022
+        [DataRow(2005, 2005, 1, 21)]
         [DataRow(2006, 2006, 12, 30)] //Saturday, no substitute day before the Labour Code of 2022
         [DataRow(2007, 2007, 12, 19)]
         [DataRow(2008, 2008, 12, 8)] //The same day as Constitution Day
@@ -221,11 +230,24 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1991)] //PF-193 only allowed to take the day off and work it off later
+        [DataRow(1993)]
+        [DataRow(2001)]
+        [DataRow(2003)]
         [DataRow(2005)]
         [DataRow(2027)]
-        public void TestEidWithoutPublishedDate(int year)
+        public void TestEidAlFitrWithoutVerifiedDate(int year)
         {
             this.AssertNoHoliday(year, "EIDALFITR-01");
+        }
+
+        [TestMethod]
+        [DataRow(1990)]
+        [DataRow(1992)]
+        [DataRow(2000)]
+        [DataRow(2027)]
+        public void TestEidAlAdhaWithoutVerifiedDate(int year)
+        {
             this.AssertNoHoliday(year, "EIDALADHA-01");
         }
     }

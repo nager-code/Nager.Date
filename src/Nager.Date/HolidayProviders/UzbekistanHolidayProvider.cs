@@ -75,7 +75,8 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification? Nowruz(int year)
         {
-            //Declared a day off by Decree No. PF-143 of 12.02.1991, first observed as a day off in 1991
+            //Declared an annual non-working day by Decree No. PF-2 of 03.05.1990,
+            //signed after 21.03.1990, therefore first observed as a day off in 1991
             if (year < 1991)
             {
                 return null;
@@ -171,11 +172,15 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification? EidAlFitr(int year)
         {
-            //The first day of Eid al-Fitr is a non-working holiday (Labour Code, Article 208).
-            //The date is announced each year by a resolution of the President,
-            //years without a verified resolution are not calculated.
+            //The first day of Eid al-Fitr is a non-working holiday (Labour Code, Article 208), first declared for 1992 by PF-368.
+            //In 1991 Decree No. PF-193 only allowed employees to take the day off and work it off later.
+            //The date is announced each year by a resolution of the President, until 2004 by the Cabinet of Ministers,
+            //years without a verified resolution are not calculated (2005: PQ-210 of 27.10.2005, no official text available).
             DateTime? date = year switch
             {
+                1992 => new DateTime(1992, 4, 4), //PF-368
+                2002 => new DateTime(2002, 12, 6), //Cabinet Resolution No. 421
+                2004 => new DateTime(2004, 11, 14), //Cabinet Resolution No. 528
                 2006 => new DateTime(2006, 10, 23), //PQ-495
                 2007 => new DateTime(2007, 10, 13), //PQ-707
                 2008 => new DateTime(2008, 10, 1), //PQ-967
@@ -218,11 +223,18 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification? EidAlAdha(int year)
         {
-            //The first day of Eid al-Adha is a non-working holiday (Labour Code, Article 208).
-            //The date is announced each year by a resolution of the President,
+            //The first day of Eid al-Adha is a non-working holiday (Labour Code, Article 208), first declared for 1991 by PF-221.
+            //The date is announced each year by a resolution of the President, until 2005 by the Cabinet of Ministers,
             //years without a verified resolution are not calculated.
+            //In 2006 Eid al-Adha also fell in January (PQ-247 of 29.12.2005), no official text available.
             DateTime? date = year switch
             {
+                1991 => new DateTime(1991, 6, 22), //PF-221
+                2001 => new DateTime(2001, 3, 6), //Cabinet Resolution No. 92
+                2002 => new DateTime(2002, 2, 22), //Cabinet Resolution No. 53
+                2003 => new DateTime(2003, 2, 11), //Cabinet Resolution No. 64
+                2004 => new DateTime(2004, 2, 1), //Cabinet Resolution No. 42
+                2005 => new DateTime(2005, 1, 21), //Cabinet Resolution No. 14
                 2006 => new DateTime(2006, 12, 30), //PQ-537
                 2007 => new DateTime(2007, 12, 19), //PQ-745
                 2008 => new DateTime(2008, 12, 8), //PQ-1011
@@ -273,9 +285,18 @@ namespace Nager.Date.HolidayProviders
                 "https://lex.uz/docs/-142859", //Labour Code of 21.12.1995, Article 131, in force until 29.04.2023
                 "https://lex.uz/docs/102240", //Law No. 669-XII of 03.07.1992 on public holidays
                 "https://lex.uz/ru/docs/20740", //Law No. 724-XII of 08.12.1992, Constitution Day
-                "https://lex.uz/uz/docs/225326", //Decree No. PF-143 of 12.02.1991, Nowruz a day off
+                "https://lex.uz/ru/docs/764811", //Decree No. PF-2 of 03.05.1990, Nowruz a non-working day
                 "https://lex.uz/ru/docs/-6704048", //PF-213, moved days off 2024
                 "https://lex.uz/ru/docs/-7938920", //PF-257, moved days off 2026
+                "https://lex.uz/uz/docs/190512", //PF-221, Eid al-Adha 1991
+                "https://lex.uz/ru/docs/239372", //PF-368, Eid al-Fitr 1992
+                "https://lex.uz/uz/docs/292041", //Cabinet Resolution No. 92 of 23.02.2001, Eid al-Adha 2001
+                "https://lex.uz/uz/docs/1680214", //Cabinet Resolution No. 53 of 15.02.2002, Eid al-Adha 2002
+                "https://lex.uz/uz/docs/351812", //Cabinet Resolution No. 421 of 04.12.2002, Eid al-Fitr 2002
+                "https://lex.uz/uz/docs/459810", //Cabinet Resolution No. 64 of 04.02.2003, Eid al-Adha 2003
+                "https://lex.uz/uz/docs/1687777", //Cabinet Resolution No. 42 of 27.01.2004, Eid al-Adha 2004
+                "https://lex.uz/uz/docs/2284313", //Cabinet Resolution No. 528 of 08.11.2004, Eid al-Fitr 2004
+                "https://lex.uz/uz/docs/419446", //Cabinet Resolution No. 14 of 12.01.2005, Eid al-Adha 2005
                 "https://lex.uz/uz/docs/2349178", //PQ-495, Eid al-Fitr 2006
                 "https://lex.uz/uz/docs/2349154", //PQ-537, Eid al-Adha 2006
                 "https://lex.uz/uz/docs/2352731", //PQ-707, Eid al-Fitr 2007

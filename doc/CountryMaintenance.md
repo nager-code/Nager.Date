@@ -241,7 +241,7 @@ Countries where data is already missing:
 | United States Minor Outlying Islands | UM | 2026-06-17 | 2026-06-17 ([#1016](https://github.com/nager/Nager.Date/pull/1016)) | No |
 | United States Virgin Islands | VI | 2026-06-26 | 2026-06-26 ([#1051](https://github.com/nager/Nager.Date/pull/1051)) | No |
 | Uruguay | UY | 2017-08-28 | before 2024-03 ¹ | No |
-| Uzbekistan | UZ | 2026-12-09 | 2026-12-09 ([#1233](https://github.com/nager/Nager.Date/pull/1233)) | **Yes** – Ramazon Hayit / Qurbon Hayit by presidential resolution only until 2026 → **2027 missing** |
+| Uzbekistan | UZ | 2026-12-09 | 2026-12-29 ([#1239](https://github.com/nager/Nager.Date/pull/1239)) | **Yes** – Ramazon Hayit / Qurbon Hayit by presidential resolution only until 2026 → **2027 missing** |
 | Vanuatu | VU | 2026-07-15 | 2026-07-15 ([#1110](https://github.com/nager/Nager.Date/pull/1110)) | No |
 | Vatican City | VA | 2018-08-06 | 2026-06-29 | No |
 | Venezuela | VE | 2017-09-30 | 2024-10-12 ([#706](https://github.com/nager/Nager.Date/pull/706)) | No |
