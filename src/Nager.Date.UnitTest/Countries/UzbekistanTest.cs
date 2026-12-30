@@ -86,6 +86,7 @@ namespace Nager.Date.UnitTest.Countries
         }
 
         [TestMethod]
+        [DataRow(1991, 1991, 9, 1)] //Sunday, first year as a day off, Resolution No. 335-XII
         [DataRow(1992, 1992, 9, 1)]
         [DataRow(2019, 2019, 9, 1)] //Sunday, no substitute day before the Labour Code of 2022
         [DataRow(2020, 2020, 9, 1)]
@@ -103,8 +104,8 @@ namespace Nager.Date.UnitTest.Countries
 
         [TestMethod]
         [DataRow(1980)]
-        [DataRow(1991)]
-        public void TestIndependenceDayNotBefore1992(int year)
+        [DataRow(1990)]
+        public void TestIndependenceDayNotBefore1991(int year)
         {
             this.AssertNoHoliday(year, "INDEPENDENCEDAY-01");
         }

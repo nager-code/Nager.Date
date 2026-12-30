@@ -113,9 +113,9 @@ namespace Nager.Date.HolidayProviders
 
         private HolidaySpecification? IndependenceDay(int year)
         {
-            //Independence was proclaimed on 31.08.1991 (Law No. 336-XII),
-            //1 September is listed as a non-working holiday by Law No. 669-XII of 03.07.1992
-            if (year < 1992)
+            //Supreme Council Resolution No. 335-XII of 31.08.1991 declared 1 September a holiday and a day off from 1991 on,
+            //confirmed as a non-working holiday by Law No. 669-XII of 03.07.1992
+            if (year < 1991)
             {
                 return null;
             }
@@ -283,6 +283,8 @@ namespace Nager.Date.HolidayProviders
                 "https://lex.uz/docs/6257288#6262819", //Labour Code of 28.10.2022, Article 208 (official text, Uzbek), in force since 30.04.2023
                 "https://lex.uz/ru/docs/6257291#6262941", //Labour Code of 28.10.2022, Article 208 (Russian)
                 "https://lex.uz/docs/-142859", //Labour Code of 21.12.1995, Article 131, in force until 29.04.2023
+                "https://t.me/uzarxivs/8902", //Resolution No. 335-XII of 31.08.1991, Independence Day (scan, official channel of the state archive agency, linked on archive.uz)
+                "https://samarqand.adliya.uz/samarqand/uz/publikatsii/25-yil/?ELEMENT_ID=29279", //Independence Day declared a day off in 1991 (Department of Justice, Samarkand)
                 "https://lex.uz/docs/102240", //Law No. 669-XII of 03.07.1992 on public holidays
                 "https://lex.uz/ru/docs/20740", //Law No. 724-XII of 08.12.1992, Constitution Day
                 "https://lex.uz/ru/docs/764811", //Decree No. PF-2 of 03.05.1990, Nowruz a non-working day
